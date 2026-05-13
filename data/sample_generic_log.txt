@@ -1,0 +1,22 @@
+Generic Anesthesia Log
+Format: Text
+Created: 2026-05-05
+
+08:30:00 ANEST_START - Anesthesia started
+08:32:00 INDUCTION - Induction phase began
+08:35:00 INTUBATION - Patient intubated
+08:36:00 INJECTION - Propofol 200mg IV
+08:38:00 INJECTION - Fentanyl 100ug IV
+08:40:00 ANESTHESIA_START - Maintenance phase
+08:42:00 ALARM - Low blood pressure
+08:45:00 INJECTION - Midazolam 2mg IV
+09:00:00 INFUSION - Dopamine started
+09:30:00 INJECTION - Rocuronium 50mg IV
+10:00:00 MONITOR - Vital signs stable
+10:30:00 ALARM - High temperature
+10:45:00 INJECTION - Propofol infusion adjusted
+11:00:00 INJECTION - Ondansetron 4mg IV
+11:30:00 EMERGENCE - Emergence phase
+11:45:00 EXTUBATION - Tube removed
+11:50:00 ANEST_END - Anesthesia ended
+11:55:00 RECOVERY - Patient in recovery

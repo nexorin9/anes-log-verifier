@@ -1,0 +1,26 @@
+DRAEGER Perseus Anesthesia System Log
+Format: Text
+Version: 2.1
+Device ID: DRAGER-Perseus-001
+
+[2026-05-05 08:25:00] RESPI-ON: Ventilator started
+[2026-05-05 08:28:00] INDUCTION: Anesthesia induction started
+[2026-05-05 08:32:00] INTUBATION: Endotracheal tube placed
+[2026-05-05 08:35:00] ANEST-START: General anesthesia initiated
+[2026-05-05 08:36:00] NRA: Propofol 200mg administered
+[2026-05-05 08:38:00] NRA: Fentanyl 100ug administered
+[2026-05-05 08:40:00] RESPI-SET: Tidal volume set to 500ml
+[2026-05-05 09:00:00] ALARM-HIGH: Airway pressure high
+[2026-05-05 09:05:00] NRA: Sevoflurane 2% started
+[2026-05-05 09:20:00] NRA: Rocuronium 50mg administered
+[2026-05-05 09:45:00] RESPI-OFF: Ventilator paused
+[2026-05-05 09:50:00] RESPI-ON: Ventilator resumed
+[2026-05-05 10:20:00] ALARM-LOW: End-tidal CO2 low
+[2026-05-05 10:30:00] NRA: Sevoflurane stopped
+[2026-05-05 10:45:00] RESPI-SET: SIMV mode enabled
+[2026-05-05 11:00:00] NRA: Ondansetron 4mg administered
+[2026-05-05 11:25:00] EMERGENCE: Patient emergence started
+[2026-05-05 11:40:00] EXTUBATION: Endotracheal tube removed
+[2026-05-05 11:48:00] ANEST-END: Anesthesia ended
+[2026-05-05 11:55:00] RESPI-OFF: Ventilator stopped
+[2026-05-05 12:00:00] COMPLETE: Procedure finished

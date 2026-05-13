@@ -1,0 +1,109 @@
+# 麻醉机日志核验系统配置文件
+# 手术麻醉机日志事件提取与交叉核验系统
+
+# 时间容差配置（秒）
+time_tolerance_seconds: 300  # 默认5分钟容差
+
+# 事件代码映射表
+event_mappings:
+  # 通用事件代码
+  generic:
+    ANEST_START: 麻醉开始
+    ANEST_END: 麻醉结束
+    INDUCTION: 诱导
+    INTUBATION: 插管
+    EXTUBATION: 拔管
+    ALARM: 报警
+    INJECTION: 注射用药
+    INFUSION: 输注
+    EMERGENCE: 苏醒
+
+  # GE/Datex-Ohmeda 事件代码
+  ge:
+    F1: 麻醉开始
+    F2: 麻醉结束
+    ALARM: 报警
+    INJ: 用药注射
+    INF: 输注
+    RESPI: 呼吸事件
+
+  # Dräger Perseus 事件代码
+  draeger:
+    RESPI-ON: 呼吸机启动
+    RESPI-OFF: 呼吸机停止
+    ALARM-HIGH: 高优先级报警
+    ALARM-LOW: 低优先级报警
+    NRA: 麻醉剂注入
+    INTUB: 插管
+    EXTUB: 拔管
+
+# 支持的设备厂商列表
+supported_vendors:
+  - generic
+  - ge
+  - draeger
+
+# 日志解析配置
+parser:
+  # 通用解析器配置
+  generic:
+    timestamp_formats:
+      - "%Y-%m-%d %H:%M:%S"
+      - "%d/%m/%Y %H:%M:%S"
+      - "%Y/%m/%d %H:%M:%S"
+      - "%Y-%m-%dT%H:%M:%S"
+    encoding: utf-8
+
+  # GE解析器配置
+  ge:
+    delimiter: ","
+    header_keywords:
+      - OHMEDA
+      - Datex
+      - GE
+    encoding: utf-8
+
+  # Dräger解析器配置
+  draeger:
+    header_keywords:
+      - DRAEGER
+      - Perseus
+      - MediMAT
+    encoding: utf-8
+
+# 状态机配置
+state_machine:
+  # 阶段间最大间隙（分钟），超过则标记为可疑
+  phase_gap_threshold_minutes: 10
+  # 最小有效事件间隔（秒）
+  min_event_interval_seconds: 1
+
+# 差异检测配置
+discrepancy_check:
+  # 时间不匹配阈值（秒）
+  time_mismatch_threshold_seconds: 300
+  # 阶段间隙阈值（分钟）
+  phase_gap_threshold_minutes: 10
+  # 评分权重
+  scoring:
+    missing_device_event: 5  # 设备事件缺失扣分
+    missing_record_event: 3  # 手麻记录缺失扣分
+    time_mismatch: 2         # 时间不匹配扣分
+    phase_gap: 4             # 阶段间隙扣分
+
+# 日志配置
+logging:
+  log_level: INFO  # DEBUG, INFO, WARNING, ERROR
+  log_file_path: logs/anes-log-verifier.log
+
+# 报告配置
+report:
+  # HTML报告模板路径
+  html_template: templates/report.html
+  # ASCII时间轴宽度
+  timeline_width: 120
+  # 差异严重程度颜色
+  colors:
+    critical: red
+    warning: yellow
+    info: cyan
